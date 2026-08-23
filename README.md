@@ -163,7 +163,7 @@ sudo pacman -S --needed \
 
 ### 3. Recommended Applications
 ```bash
-sudo pacman -S --needed kitty thunar hyprlock fcitx5 fcitx5-unikey
+sudo pacman -S --needed ghostty thunar hyprlock fcitx5 fcitx5-unikey
 ```
 
 ### 4. Typography & Fonts
@@ -273,4 +273,3 @@ For in-depth architecture diagrams, Singleton service specifications, and layer-
 ## 📄 License
 
 MIT License © 2026 cole
-

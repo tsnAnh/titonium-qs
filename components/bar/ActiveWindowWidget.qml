@@ -56,6 +56,8 @@ Item {
             "google-chrome": "google-chrome",
             "chrome": "google-chrome",
             "kitty": "kitty",
+            "com.mitchellh.ghostty": "com.mitchellh.ghostty",
+            "ghostty": "com.mitchellh.ghostty",
             "alacritty": "alacritty",
             "thunar": "thunar",
             "wezterm": "wezterm",
