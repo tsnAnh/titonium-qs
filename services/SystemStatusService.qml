@@ -194,13 +194,13 @@ Singleton {
     // Input language — poll mỗi 3s, luôn chạy vì hiển thị trên bar
     Process {
         id: fcitxQuery
-        command: ["fcitx5-remote", "-n"]
+        command: ["sh", "-c", "command -v fcitx5-remote >/dev/null 2>&1 && exec fcitx5-remote -n"]
         stdout: StdioCollector {
             id: fcitxOutput
         }
         onExited: {
             const engine = fcitxOutput.text.trim().toLowerCase();
-            root._inputLanguage = engine.includes("lotus") ? "VI" : "EN";
+            root._inputLanguage = (engine.includes("lotus") || engine.includes("unikey")) ? "VI" : "EN";
         }
     }
 

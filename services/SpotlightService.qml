@@ -134,7 +134,7 @@ Singleton {
             } else if (item.action === "logout") {
                 Quickshell.execDetached(["hyprctl", "dispatch", "exit"]);
             } else if (item.action === "terminal") {
-                Quickshell.execDetached(["sh", "-c", "command -v kitty >/dev/null 2>&1 && kitty || command -v alacritty >/dev/null 2>&1 && alacritty || xterm"]);
+                Quickshell.execDetached(["sh", "-c", "command -v ghostty >/dev/null 2>&1 && ghostty || command -v alacritty >/dev/null 2>&1 && alacritty || xterm"]);
             }
             close();
             return;
