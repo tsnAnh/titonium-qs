@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP=titonium
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TARGET="${TITONIUM_TARGET:-$HOME/.config/quickshell/titonium}"
+BACKUP_DIR="${TITONIUM_BACKUP_DIR:-$HOME/.local/state/titonium/backups}"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+
+usage() {
+  cat <<USAGE
+Usage: $0 <apply|backup|restore|list|reload>
+
+apply          backup current target, copy this checkout to target, reload qs
+backup         backup current target to $BACKUP_DIR/<timestamp>
+list           list backups
+restore        restore latest backup
+restore NAME   restore named backup from list
+reload         restart quickshell config
+
+Env: TITONIUM_TARGET, TITONIUM_BACKUP_DIR
+USAGE
+}
+
+same_path() {
+  [ -e "$1" ] && [ -e "$2" ] && [ "$(realpath "$1")" = "$(realpath "$2")" ]
+}
+
+copy_tree() {
+  local src="$1" dest="$2" name
+  mkdir -p "$dest"
+  shopt -s dotglob nullglob
+  for name in "$src"/*; do
+    [ "$(basename "$name")" = .git ] && continue
+    cp -a "$name" "$dest"/
+  done
+  shopt -u dotglob nullglob
+}
+
+clean_tree() {
+  local dir="$1"
+  mkdir -p "$dir"
+  find "$dir" -mindepth 1 ! -name .git ! -path '*/.git/*' -exec rm -rf {} +
+}
+
+backup() {
+  mkdir -p "$BACKUP_DIR"
+  [ -e "$TARGET" ] || { echo "No target: $TARGET"; return 0; }
+  local dest="$BACKUP_DIR/$STAMP"
+  mkdir -p "$dest"
+  copy_tree "$TARGET" "$dest"
+  rm -rf "$dest/.git"
+  echo "$dest"
+}
+
+reload() {
+  qs -c "$APP" quit >/dev/null 2>&1 || true
+  nohup qs -c "$APP" >/tmp/titonium-qs.log 2>&1 &
+  echo "reloaded; log: /tmp/titonium-qs.log"
+}
+
+apply() {
+  backup >/dev/null
+  mkdir -p "$(dirname "$TARGET")"
+  if same_path "$SRC" "$TARGET"; then
+    echo "source already target: $TARGET"
+  else
+    clean_tree "$TARGET"
+    copy_tree "$SRC" "$TARGET"
+    echo "applied: $SRC -> $TARGET"
+  fi
+  reload
+}
+
+list_backups() {
+  [ -d "$BACKUP_DIR" ] || return 0
+  find "$BACKUP_DIR" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort
+}
+
+restore() {
+  local name="${1:-}"
+  if [ -z "$name" ]; then
+    name="$(list_backups | tail -1)"
+  fi
+  [ -n "$name" ] || { echo "No backups in $BACKUP_DIR" >&2; exit 1; }
+  local src="$BACKUP_DIR/$name"
+  [ -d "$src" ] || { echo "Missing backup: $src" >&2; exit 1; }
+  backup >/dev/null
+  clean_tree "$TARGET"
+  copy_tree "$src" "$TARGET"
+  echo "restored: $name -> $TARGET"
+  reload
+}
+
+cmd="${1:-}"
+shift || true
+case "$cmd" in
+  apply) apply ;;
+  backup) backup ;;
+  list) list_backups ;;
+  restore) restore "${1:-}" ;;
+  reload) reload ;;
+  -h|--help|help|"") usage ;;
+  *) usage >&2; exit 2 ;;
+esac

@@ -263,6 +263,24 @@ qs -c titonium ipc call window-switcher close
 
 ---
 
+## 🧑‍💻 Development Workflow
+
+This repo can be edited anywhere, then applied to the live Quickshell config with timestamped backups:
+
+```bash
+# from repo checkout
+scripts/titonium apply      # backup live config, sync checkout, restart qs
+scripts/titonium backup     # save current live config
+scripts/titonium list       # show backups
+scripts/titonium restore    # restore latest backup
+scripts/titonium restore 20260824-153000
+```
+
+Backups live in `~/.local/state/titonium/backups` by default.
+Override paths with `TITONIUM_TARGET` or `TITONIUM_BACKUP_DIR`.
+
+---
+
 ## 📚 Technical Documentation
 
 For in-depth architecture diagrams, Singleton service specifications, and layer-shell design standards, see:
