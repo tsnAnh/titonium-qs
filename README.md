@@ -1,275 +1,946 @@
-# 🌸 titonium
+<h1 align=center>caelestia-shell</h1>
 
-> A modern, modular desktop shell for **Wayland + Hyprland**, built with **Quickshell (Qt 6 / QML)**.
+<div align=center>
 
----
+![GitHub last commit](https://img.shields.io/github/last-commit/caelestia-dots/shell?style=for-the-badge&labelColor=101418&color=9ccbfb)
+![GitHub Repo stars](https://img.shields.io/github/stars/caelestia-dots/shell?style=for-the-badge&labelColor=101418&color=b9c8da)
+![GitHub repo size](https://img.shields.io/github/repo-size/caelestia-dots/shell?style=for-the-badge&labelColor=101418&color=d3bfe6)
+[![Ko-Fi donate](https://img.shields.io/badge/donate-kofi?style=for-the-badge&logo=ko-fi&logoColor=ffffff&label=ko-fi&labelColor=101418&color=f16061&link=https%3A%2F%2Fko-fi.com%2Fsoramane)](https://ko-fi.com/soramane)
+[![Discord invite](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscordapp.com%2Fapi%2Finvites%2FBGDCFCmMBk%3Fwith_counts%3Dtrue&query=approximate_member_count&style=for-the-badge&logo=discord&logoColor=ffffff&label=discord&labelColor=101418&color=96f1f1&link=https%3A%2F%2Fdiscord.gg%2FBGDCFCmMBk)][discord]
 
-## 📸 Preview & Screenshots
+</div>
 
-| Dark Mode (Default) | Light Mode |
-| :---: | :---: |
-| <img src="assets/screenshots/overview.png" alt="titonium Dark Mode" width="100%" /> | <img src="assets/screenshots/overview_light.png" alt="titonium Light Mode" width="100%" /> |
+https://github.com/user-attachments/assets/0840f496-575c-4ca6-83a8-87bb01a85c5f
 
-<br/>
+## Components
 
-| Spotlight Launcher (`SUPER + SPACE`) | Alt+Tab Window Switcher (`SUPER + TAB`) |
-| :---: | :---: |
-| <img src="assets/screenshots/spotlight_launcher.png" alt="Spotlight Launcher" width="100%" /> | <img src="assets/screenshots/window_switcher.png" alt="Window Switcher" width="100%" /> |
+-   Widgets: [`Quickshell`](https://quickshell.outfoxxed.me)
+-   Window manager: [`Hyprland`](https://hypr.land)
+-   Dots: [`caelestia`][dots-repo]
 
-| System Dashboard & Controls | Media Player & 3-Mode Visualizer |
-| :---: | :---: |
-| <img src="assets/screenshots/dashboard_control_center.png" alt="Hardware Dashboard" width="100%" /> | <img src="assets/screenshots/media_player_visualizer.png" alt="Media Player & Visualizer" width="100%" /> |
+## Installation
 
-| Notification Center & Calendar |
-| :---: |
-| <img src="assets/screenshots/notification_center.png" alt="Notification Center" width="100%" /> |
+> [!NOTE]
+> This repo is for Caelestia's desktop shell only. If you want installation instructions
+> for the entire dotfiles (which include this shell), head to [the main repo][dots-repo] instead.
 
-| Wi-Fi Network Menu | Bluetooth Devices | System Resource Monitor |
-| :---: | :---: | :---: |
-| <img src="assets/screenshots/wifi_menu.png" alt="WiFi Menu" width="100%" /> | <img src="assets/screenshots/bluetooth_menu.png" alt="Bluetooth Menu" width="100%" /> | <img src="assets/screenshots/system_monitor.png" alt="System Resource Monitor" width="100%" /> |
+### Arch Linux
 
-> 💡 **Tip:** Place demonstration videos into `assets/videos/` or drag-and-drop your video into GitHub release notes / issues to embed it directly.
+> [!WARNING]
+> If you want to make your own changes/tweaks to the shell, do NOT edit the files installed by the AUR
+> package. Instead, follow the instructions in the [manual installation section](#manual-installation).
 
----
+The shell is available from the AUR as `caelestia-shell`. You can install it with an AUR helper (recommended),
+like [`paru`](https://github.com/morganamilo/paru), or by manually downloading the PKGBUILD and running `makepkg -si`.
 
-## ✨ Key Features
+A package following the latest commit also exists as `caelestia-shell-git`. This is bleeding-edge
+and likely to be unstable/have bugs. Regular users are recommended to use the stable package (`caelestia-shell`).
 
-### 🖥️ 1. Screen Frame & TopBar
-- **Screen Frame (`ScreenFrame.qml`)**: 5px system border with smooth rounded display corners.
-- **TopBar (`TopBar.qml`)**: Floating bar with blur effect, drop shadows, and responsive widget layout.
-- **Workspace Switcher (`WorkspaceWidget.qml`)**: 5-cell workspace indicator synchronized across Hyprland outputs.
-- **Active Window Badge (`ActiveWindowWidget.qml`)**: Truncated active application title with hover inspection card.
-- **System Monitoring Dropdown (`MonitorWidget.qml`)**: Real-time CPU, GPU, RAM, Temperature, and Load Average.
-- **Input Method Indicator (`StatusWidget.qml`)**: Fcitx5 layout switcher badge (EN / VI).
-- **Quick Settings Dropdowns**:
-  - 🔊 **PipeWire Audio Control (`AudioWidget.qml`)**: Volume sliders, mute toggle, and audio sink/source switcher.
-  - 📶 **NetworkManager Scanner (`WifiWidget.qml`)**: Wi-Fi access point discovery, signal strength, and network list.
-  - 🛜 **Bluetooth Manager (`BluetoothWidget.qml`)**: Adapter status, device discovery, and paired device switcher.
+### Nix
 
----
+You can run the shell directly via `nix run`:
 
-### 🔔 2. Notification System (D-Bus `org.freedesktop.Notifications`)
-
-#### 🗂️ Vertical Multi-Card Toast Stack (`NotificationPopup.qml`):
-- **Multi-Monitor Overlay**: Independent notification layer per display output (`WlrLayershell.Overlay`).
-- **Toast Stack**: Stack up to 4 concurrent cards with individual 5-second auto-hide countdown timers.
-- **Clean Previews**: Formats title and body into single-line previews.
-- **Independent Dismissal**: Click **`✕`** to dismiss individual toasts immediately.
-
-#### 📋 Notification Center & Calendar Drawer (`NotificationCenter.qml`):
-- **Slide-in Notification Drawer**: Multi-screen side drawer with tabbed interface (`Today` and `Notifications`).
-- **Permanent Retention**: Notifications remain stored in the panel until explicitly cleared.
-- **Auto-Tab Switch**: Automatically opens directly into the `Notifications` tab when unread items exist.
-- **TopBar Unread Indicator Dot**: Amber/Rose accent dot on the bell icon for unread notifications.
-- **Action Buttons & Inline Reply**: Support for interactive notification actions and inline text replies.
-- **One-Click Clear All**: Dismiss all notifications at once.
-
----
-
-### 🎵 3. Media Player & Audio Visualizer
-
-#### 🎶 Media Player (`MediaWidget.qml`):
-- **TopBar Marquee Pill**: Dynamic pill with smooth scrolling title/artist marquee and mini Play/Pause toggle.
-- **Universal MPRIS Architecture**: Supports Spotify, Chromium, Brave, Firefox, MPV, VLC, Apple Music, and Cider.
-- **Automatic Artwork Extraction**: Displays high-resolution album art with fallback vector badges.
-- **Interactive Seek Bar**: Click anywhere on the progress bar to seek.
-- **Efficient Timestamp Engine**: Zero CPU overhead when collapsed, millisecond precision upon opening.
-
-#### 🌊 3-Mode Audio Visualizer (`AudioVisualizer.qml`):
-- **Mode 1: Equalizer Bars (📊)**: 40 spectrum bars responding to frequency changes.
-- **Mode 2: Fluid Sine Waveform (🌊)**: Dual neon Canvas waveforms oscillating in real-time.
-- **Mode 3: Floating Pulsing Dots (✨)**: 40 particle dots modulated by audio size and alpha.
-- **1-Touch Cyclic Switch**: Click directly on the visualizer to cycle modes (`Bars ➔ Wave ➔ Dots ➔ Bars`).
-- **Persistent State**: Preferred mode is saved to `~/.config/titonium/settings.json`.
-
----
-
-### 🚀 4. System Dashboard & Control Center (`Dashboard.qml`)
-
-- **Balanced Dimensions**: 570px × 540px popup bounds with centered 440px content card.
-- **Custom Profile Avatar**:
-  - Live hover edit overlay.
-  - **12-Icon Preset Picker** (Arch Linux, Tux, Robot, Code, Terminal, Palette, Rocket, etc.).
-  - Persisted across shell reloads and reboots via `SettingsService.qml`.
-- **System Specs Panel**:
-  - Consolidated specifications: CPU Model, GPU Device, Memory, Shell, Kernel, Resolution, Uptime, and Package count.
-- **Session Actions**:
-  - Dedicated power controls: Shutdown, Restart, Sleep, Hibernate, and Logout.
-- **Settings Trigger (⚙️)**: Quick access to shell configuration.
-
----
-
-### 🔍 5. Spotlight Launcher & Split-View Clipboard (`Spotlight.qml`)
-
-- **Universal Search (`SUPER + SPACE`)**:
-  - Fuzzy application search with icons and desktop entry execution.
-  - **Instant Math Evaluator**: Type `25 * 4 + 10`, `sqrt(144)`, or `sin(pi/2)` for instant calculations.
-  - **System Quick Actions**: Type `lock`, `shutdown`, `reboot`, `suspend`, `terminal` for immediate execution.
-  - **Tab-cycling modes**: `Tab` cycles between `All` ➔ `Clipboard` ➔ `Files` ➔ `All`.
-- **2-Column Clipboard History (`SUPER + V`)**:
-  - Inset split-view layout with item list on the left and live preview on the right.
-  - Smart classification tags: **URLs 🌐**, **Code snippets 💻**, **Color swatches 🎨** (with live hex color card), and **Text 📄**.
-  - Real-time statistics: Character count, word count, line count, and relative timestamps (`2m ago`, `1h ago`).
-
----
-
-### 🕒 6. Analog Clock & Timezone Widget (`ClockWidget.qml`)
-
-- **164px Analog Clock Dial**: Minimalist mechanical clock face with smooth hands.
-- **Timezone Card**: Local Indochina Time display (`Asia/Ho_Chi_Minh • UTC+07:00 (ICT)`).
-
----
-
-### 🔄 7. Window Switcher (`WindowSwitcher.qml`)
-
-- Visual multitasking overlay for cycling between running Wayland applications with `SUPER + TAB`.
-- Built-in fail-safe compositor submap release.
-
----
-
-### 🎨 8. Theming Engine (`Theme.qml`)
-
-- **Dark Theme**: Material 3 rose-tinted dark palette.
-- **Light Theme**: Clean crisp white palette.
-- Reactive tokens: Surfaces, containers, borders, typography, and accent colors.
-
----
-
-## 📦 Prerequisites & Dependencies
-
-Before running `titonium`, ensure the following packages and fonts are installed (e.g. on **Arch Linux**):
-
-### 1. Core Shell Engine & Compositor
-```bash
-yay -S hyprland quickshell-git qt6-declarative qt6-quick-effects qt6-svg
+```sh
+nix run github:caelestia-dots/shell#with-cli
 ```
 
-### 2. Required System Tools & Services
-```bash
-sudo pacman -S --needed \
-    pipewire \
-    wireplumber \
-    playerctl \
-    networkmanager \
-    bluez \
-    bluez-utils \
-    wl-clipboard \
-    lm_sensors \
-    libnotify \
-    curl \
-    jq \
-    xdg-utils
+Or add it to your system configuration:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    caelestia-shell = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+}
 ```
 
-### 3. Recommended Applications
-```bash
-sudo pacman -S --needed ghostty thunar hyprlock fcitx5 fcitx5-unikey
+For full functionality, use `caelestia-shell.packages.<system>.with-cli`, which can be added to your
+`environment.systemPackages`, `users.users.<username>.packages`, `home.packages` if using home-manager,
+or a devshell. The `default` package does not include the CLI.
+You can then run the shell with `caelestia-shell`.
+
+For home-manager, you can also use Caelestia's Home Manager module (explained in [the configuration section](#home-manager-module)), which installs and configures the shell and CLI.
+
+### Manual installation
+
+Dependencies:
+
+-   [`caelestia-cli`](https://github.com/caelestia-dots/cli)
+-   [`quickshell-git`](https://git.outfoxxed.me/quickshell/quickshell) - this has to be the git version, not the latest tagged version
+-   `glibc`
+-   `gcc-libs`
+-   [`ddcutil`](https://github.com/rockowitz/ddcutil)
+-   [`brightnessctl`](https://github.com/Hummer12007/brightnessctl)
+-   [`libcava`](https://github.com/LukashonakV/cava)
+-   [`networkmanager`](https://gitlab.freedesktop.org/NetworkManager/NetworkManager)
+-   [`lm_sensors`](https://github.com/lm-sensors/lm-sensors)
+-   [`aubio`](https://github.com/aubio/aubio)
+-   [`libpipewire`](https://github.com/PipeWire/pipewire)
+-   [`libqalculate`](https://github.com/Qalculate/libqalculate)
+-   [`power-profiles-daemon`](https://gitlab.freedesktop.org/upower/power-profiles-daemon)
+-   [`ttf-material-symbols-variable`](https://github.com/google/material-design-icons)
+-   [`ttf-rubik-vf`](https://github.com/googlefonts/rubik)
+-   [`ttf-cascadia-code-nerd`](https://github.com/ryanoasis/nerd-fonts)
+-   `qt6-base`
+-   `qt6-declarative`
+-   `qt6-imageformats`
+-   [`swappy`](https://github.com/jtheoof/swappy)
+-   [`fish`](https://github.com/fish-shell/fish-shell)
+-   [`bash`](https://www.gnu.org/software/bash)
+
+Build dependencies:
+
+-   [`cmake`](https://gitlab.kitware.com/cmake/cmake)
+-   [`ninja`](https://github.com/ninja-build/ninja)
+-   `qt6-shadertools`
+
+> [!IMPORTANT]
+> The commands below (and in the "Updating" section) assume `$XDG_CONFIG_HOME` is set.
+> If it is unset, substitute it with the path to your config folder (typically `~/.config`).
+
+To install the shell manually, install all dependencies and clone this repo to `$XDG_CONFIG_HOME/quickshell/caelestia`.
+Then build and install using CMake.
+
+```sh
+cd $XDG_CONFIG_HOME/quickshell
+git clone https://github.com/caelestia-dots/shell.git caelestia
+
+cd caelestia
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/
+cmake --build build
+sudo cmake --install build
 ```
 
-### 4. Typography & Fonts
-```bash
-yay -S ttf-sf-pro ttf-jetbrains-mono ttf-material-symbols-variable-git
-```
-*(Or place `SF-Pro-Display-*.otf` into `~/.local/share/fonts/` and run `fc-cache -fv`)*
+> [!TIP]
+> You can customise the installation location via the CMake flags `INSTALL_LIBDIR`, `INSTALL_QMLDIR`, and
+> `INSTALL_QSCONFDIR` for the libraries (e.g. the version helper), QML plugin, and Quickshell config directories
+> respectively. If you set the `INSTALL_LIBDIR` flag, the `CAELESTIA_LIB_DIR` variable must also be set to
+> the same directory in your system's environment.
+>
+> For example, installing to `~/.config/quickshell/caelestia` for easy local changes:
+>
+> ```sh
+> mkdir -p ~/.config/quickshell/caelestia
+> cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/ -DINSTALL_QSCONFDIR="$HOME/.config/quickshell/caelestia"
+> cmake --build build
+> sudo cmake --install build
+> sudo chown -R $USER ~/.config/quickshell/caelestia
+> ```
 
----
+## Usage
 
-## 🚀 Installation & Setup
+You can start the shell by running `caelestia shell -d` (preferred) or `qs -c caelestia -n -d`.
+You may omit `-d` from the command to keep the shell attached to the current terminal if necessary,
+though you likely want it to be detached (so it doesn't close when the terminal is closed).
 
-### Step 1: Clone or Place into Quickshell Config
-```bash
-mkdir -p ~/.config/quickshell
-git clone git@github.com:titoetoet/titonium-qs.git ~/.config/quickshell/titonium
-```
+If using the [Caelestia dotfiles][dots-repo], the shell will be autostarted on login
+via a `hl.on("hyprland.start", ...)` function in the Hyprland config.
 
-### Step 2: Configure Hyprland Keybindings
+### Shortcuts/IPC
 
-Add the following keybindings to your Hyprland configuration:
+All keybinds are accessible via Hyprland [global shortcuts](https://wiki.hypr.land/Configuring/Basics/Binds/#dbus-global-shortcuts).
+If using the [Caelestia dotfiles][dots-repo], the keybinds are already configured for you.
+Otherwise, the [`keybinds.lua`](https://github.com/caelestia-dots/caelestia/blob/main/hypr/hyprland/keybinds.lua#L63-L67) file
+contains an example of how to use global shortcuts.
 
-#### 🔹 In `~/.config/hypr/hyprland.lua` (Lua format):
-```lua
--- Spotlight Launcher
-hl.bind(mainMod .. " + space", hl.dsp.exec_cmd("qs -c titonium ipc call spotlight toggle"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd("qs -c titonium ipc call spotlight toggle"))
+All IPC commands can be accessed via `caelestia shell ...`, for example:
 
--- Clipboard History Split-View
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs -c titonium ipc call spotlight clipboard"))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
-
--- Window Switcher
-hl.bind(mainMod .. " + TAB", function()
-    hl.dispatch(hl.dsp.exec_cmd("qs -c titonium ipc call window-switcher next"))
-    hl.dispatch(hl.dsp.submap("switcher"))
-end)
-```
-
-#### 🔹 In `~/.config/hypr/hyprland.conf` (Conf format):
-```ini
-# Spotlight Launcher
-bind = SUPER, SPACE, exec, qs -c titonium ipc call spotlight toggle
-bind = SUPER, R, exec, qs -c titonium ipc call spotlight toggle
-
-# Clipboard History Split-View
-bind = SUPER, V, exec, qs -c titonium ipc call spotlight clipboard
-bind = SUPER_SHIFT, V, togglefloating,
-
-# Window Switcher
-bind = SUPER, TAB, exec, qs -c titonium ipc call window-switcher next
+```sh
+caelestia shell mpris getActive trackTitle
 ```
 
-### Step 3: Autostart with Hyprland
-Add this line to your Hyprland startup config:
-```ini
-exec-once = qs -c titonium
+You can view the list of available IPC commands by running `caelestia shell -s`.
+
+### PFP/Wallpapers
+
+The profile picture for the dashboard is read from the file `~/.face`. You can set it by clicking it in the dashboard,
+or by manually copying or symlinking your image to the path.
+
+The wallpapers for the wallpaper switcher are read from `~/Pictures/Wallpapers`
+by default. To change it, modify `paths.wallpaperDir` in `~/.config/caelestia/shell.json`.
+
+To set the wallpaper, you can type `>wallpaper` in the launcher to open the wallpaper switcher.
+Alternatively, you can also use `caelestia wallpaper -f <path_to_wallpaper>` to set the wallpaper directly.
+Use `caelestia wallpaper -h` for more info about this command.
+
+## Updating
+
+### Packaged install (AUR)
+
+If using the full dotfiles or the CLI, run `caelestia update` to perform a full system update and
+update the dots.
+Otherwise, if you installed the shell on its own, update your system using your AUR helper (e.g., `paru`).
+
+### Manual install
+
+If you installed the shell manually by cloning the repo, you can update by pulling the changes from git
+in the local checkout.
+
+For example, if you installed to `$XDG_CONFIG_HOME/quickshell/caelestia`:
+
+```sh
+cd $XDG_CONFIG_HOME/quickshell/caelestia
+git pull
 ```
 
----
+## Configuring
 
-## 🎮 Keyboard Shortcuts
+All configuration options belong in `~/.config/caelestia/shell.json`. This file is _not_ created by
+default; you must create it manually. Options that you omit from the config file will use their default
+values.
 
-| Shortcut | Action | Description |
-| :--- | :--- | :--- |
-| **`SUPER + SPACE`** | **Spotlight Launcher** | Opens floating universal search bar |
-| **`SUPER + V`** | **Clipboard History** | Opens Spotlight directly in 2-Column Split-View |
-| **`SUPER + L`** | **Lock Screen** | Locks session with hyprlock |
-| **`Tab`** | **Cycle Modes** | Inside Spotlight: Switch between `All` ➔ `Clipboard` ➔ `Files` |
-| **`↑` / `↓`** | **Navigate** | Move highlight selection in Spotlight, Switcher, or Menus |
-| **`Enter`** | **Execute / Paste** | Launch selected app, execute calculation, or copy clipboard item |
-| **`Esc`** | **Dismiss** | Close active popup, Spotlight, or Notification Center |
-| **`SUPER + TAB`** | **Window Switcher** | Alt+Tab multitasking overlay |
+### Per-monitor configuration
 
----
+You can configure per-monitor options in `~/.config/caelestia/monitors/<monitor_name>/shell.json`.
+List the names of your available monitors by running:
 
-## 🛠️ CLI & IPC Commands
-
-You can control `titonium` remotely or script actions using Quickshell IPC:
-
-```bash
-# Toggle Spotlight
-qs -c titonium ipc call spotlight toggle
-
-# Open Clipboard History directly
-qs -c titonium ipc call spotlight clipboard
-
-# Close Spotlight
-qs -c titonium ipc call spotlight close
-
-# Window Switcher controls
-qs -c titonium ipc call window-switcher next
-qs -c titonium ipc call window-switcher previous
-qs -c titonium ipc call window-switcher accept
-qs -c titonium ipc call window-switcher close
+```sh
+hyprctl monitors -j | jq -r '.[].name'
 ```
 
----
+Options set in these files will **override** the respective options in the global config. Any options not present in
+per-monitor configs will inherit their values from the global config.
 
-## 📚 Technical Documentation
 
-For in-depth architecture diagrams, Singleton service specifications, and layer-shell design standards, see:
-👉 **[ARCHITECTURE.md](./ARCHITECTURE.md)**
+For example, to automatically hide the bar on the monitor named `DP-1`:
 
----
+**`~/.config/caelestia/monitors/DP-1/shell.json`**
 
-## 📄 License
+```json
+{
+    "bar": {
+        "persistent": false
+    }
+}
+```
 
-MIT License © 2026 cole
+> [!NOTE]
+> Not all options respect per-monitor overrides. Most notably, the following options will only read
+> from the global config, and ignore the respective option in per-monitor config files.
+>
+> <details><summary>Ignored options</summary>
+>
+> - `appearance`: `anim.*`, `transparency.*`
+> - `bar.tray`: `hiddenIcons`, `iconSubs`
+> - `bar.workspaces`: `ignoredTags`, `perMonitorWorkspaces`, `specialWorkspaceIcons`, `windowIcons`
+> - `dashboard`: `mediaUpdateInterval`, `resourceUpdateInterval`
+> - `general`: `apps.*`, `battery.*`, `idle.*`, `logo`
+> - `launcher`: `actionPrefix`, `actions`, `enableDangerousActions`, `favouriteApps`, `hiddenApps`, `specialPrefix`, `useFuzzy.*`, `vimKeybinds`
+> - `lock`: `enableFprint`, `enableHowdy`, `maxFprintTries`, `maxHowdyTries`, `triggerHowdyOnWake`
+> - `nexus`: `networkRescanInterval`
+> - `notifs`: `actionOnClick`, `defaultExpireTimeout`, `expire`, `fullscreen`, `fullscreenExpireTimeout`
+> - `paths`: `lyricsDir`, `wallpaperDir`
+> - `services`: `audioIncrement`, `brightnessIncrement`, `defaultPlayer`, `gpuType`, `lyricsBackend`, `maxVolume`, `playerAliases`, `smartScheme`, `useFahrenheit`, `useFahrenheitPerformance`, `useTwelveHourClock`, `visualiserBars`, `weatherLocation`
+> - `utilities.toasts`: all except `fullscreen`
+> - `utilities.vpn`: `enabled`, `provider`, `selectedProvider`
+>
+> </details>
+
+### Example configuration
+
+> [!WARNING]
+> The example configuration includes **ALL** configuration options in `shell.json`. It is
+> **not** recommended to copy and paste this entire configuration into `shell.json`,
+> as options or their default values may change across updates, resulting in a stale config.
+>
+> This is meant to serve as a reference of all the available options, and you should
+> <ins>only add the ones you want to change</ins> to `shell.json`.
+
+<details><summary>Example config</summary>
+
+```json
+{
+    "enabled": true,
+    "appearance": {
+        "deformScale": 1,
+        "rounding": {
+            "scale": 1
+        },
+        "spacing": {
+            "scale": 1
+        },
+        "padding": {
+            "scale": 1
+        },
+        "font": {
+            "scale": 1,
+            "clock": "Rubik",
+            "workspaces": "Rubik",
+            "headline": {
+                "family": "GoogleSansFlex",
+                "large": { "size": 32, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } },
+                "medium": { "size": 28, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } },
+                "small": { "size": 24, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } }
+            },
+            "title": {
+                "family": "GoogleSansFlex",
+                "large": { "size": 22, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } },
+                "medium": { "size": 16, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } },
+                "small": { "size": 14, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } }
+            },
+            "body": {
+                "family": "GoogleSansFlex",
+                "large": { "size": 16, "weight": 400, "italic": false, "vaxes": { "ROND": 25 } },
+                "medium": { "size": 14, "weight": 400, "italic": false, "vaxes": { "ROND": 25 } },
+                "small": { "size": 12, "weight": 400, "italic": false, "vaxes": { "ROND": 25 } }
+            },
+            "label": {
+                "family": "GoogleSansFlex",
+                "large": { "size": 14, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } },
+                "medium": { "size": 12, "weight": 500, "italic": false, "vaxes": { "ROND": 25 } },
+                "small": { "size": 11, "weight": 400, "italic": false, "vaxes": { "ROND": 25 } }
+            },
+            "mono": {
+                "family": "CaskaydiaCove NF",
+                "large": { "size": 16, "weight": 400, "italic": false, "vaxes": {} },
+                "medium": { "size": 14, "weight": 400, "italic": false, "vaxes": {} },
+                "small": { "size": 12, "weight": 400, "italic": false, "vaxes": {} }
+            },
+            "icon": {
+                "family": "Material Symbols Rounded",
+                "extraLarge": { "size": 36, "weight": 400, "italic": false, "vaxes": {} },
+                "large": { "size": 24, "weight": 400, "italic": false, "vaxes": {} },
+                "medium": { "size": 18, "weight": 400, "italic": false, "vaxes": {} },
+                "small": { "size": 15, "weight": 400, "italic": false, "vaxes": {} }
+            }
+        },
+        "anim": {
+            "durations": {
+                "scale": 1
+            }
+        },
+        "transparency": {
+            "enabled": false,
+            "base": 0.85,
+            "layers": 0.4
+        }
+    },
+    "general": {
+        "logo": "",
+        "showOverFullscreen": false,
+        "mediaGifSpeedAdjustment": 300,
+        "sessionGifSpeed": 0.7,
+        "apps": {
+            "terminal": ["foot"],
+            "audio": ["pwvucontrol"],
+            "playback": ["mpv"],
+            "explorer": ["thunar"]
+        },
+        "idle": {
+            "lockBeforeSleep": true,
+            "inhibitWhenAudio": true,
+            "inhibitWhenCharging": false,
+            "timeouts": [
+                {
+                    "timeout": 180,
+                    "idleAction": "lock",
+                    "inhibitWhenAudio": false,
+                    "inhibitWhenCharging": false,
+                    "respectInhibitors": true
+                },
+                {
+                    "timeout": 300,
+                    "idleAction": "dpms off",
+                    "returnAction": "dpms on"
+                },
+                {
+                    "timeout": 600,
+                    "idleAction": ["suspendThenHibernate"]
+                }
+            ]
+        },
+        "battery": {
+            "warnLevels": [
+                {
+                    "level": 20,
+                    "title": "Low battery",
+                    "message": "You might want to plug in a charger",
+                    "icon": "battery_android_frame_2"
+                },
+                {
+                    "level": 10,
+                    "title": "Did you see the previous message?",
+                    "message": "You should probably plug in a charger <b>now</b>",
+                    "icon": "battery_android_frame_1"
+                },
+                {
+                    "level": 5,
+                    "title": "Critical battery level",
+                    "message": "PLUG THE CHARGER RIGHT NOW!!",
+                    "icon": "battery_android_alert",
+                    "critical": true
+                }
+            ],
+            "criticalLevel": 3
+        }
+    },
+    "background": {
+        "enabled": true,
+        "wallpaperEnabled": true,
+        "desktopClock": {
+            "enabled": false,
+            "scale": 1.0,
+            "position": "bottom-right",
+            "invertColors": false,
+            "background": {
+                "enabled": false,
+                "opacity": 0.7,
+                "blur": true
+            },
+            "shadow": {
+                "enabled": true,
+                "opacity": 0.7,
+                "blur": 0.4
+            }
+        },
+        "visualiser": {
+            "enabled": false,
+            "autoHide": true,
+            "blur": false,
+            "rounding": 1,
+            "spacing": 1
+        }
+    },
+    "bar": {
+        "persistent": true,
+        "showOnHover": true,
+        "dragThreshold": 20,
+        "scrollActions": {
+            "workspaces": true,
+            "volume": true,
+            "brightness": true
+        },
+        "popouts": {
+            "activeWindow": true,
+            "tray": true,
+            "statusIcons": true
+        },
+        "workspaces": {
+            "shown": 5,
+            "activeIndicator": true,
+            "occupiedBg": false,
+            "showWindows": true,
+            "showWindowsOnSpecialWorkspaces": true,
+            "maxWindowIcons": 5,
+            "activeTrail": false,
+            "perMonitorWorkspaces": true,
+            "label": "  ",
+            "occupiedLabel": "󰮯",
+            "activeLabel": "󰮯",
+            "capitalisation": "preserve",
+            "specialWorkspaceIcons": [
+                {
+                    "name": "steam",
+                    "icon": "sports_esports"
+                }
+            ],
+            "ignoredTags": [
+                "hide_in_bar",
+                "xwl_popup"
+            ],
+            "windowIcons": [
+                {
+                    "regex": "steam(_app_(default|[0-9]+))?",
+                    "icon": "sports_esports"
+                }
+            ]
+        },
+        "activeWindow": {
+            "compact": false,
+            "inverted": false,
+            "showOnHover": true
+        },
+        "tray": {
+            "background": false,
+            "recolour": false,
+            "compact": false,
+            "iconSubs": [],
+            "hiddenIcons": []
+        },
+        "clock": {
+            "background": false,
+            "showDate": false,
+            "showIcon": true
+        },
+        "statusIcons": [
+            {
+                "id": "lockStatus",
+                "enabled": true
+            },
+            {
+                "id": "audio",
+                "enabled": false
+            },
+            {
+                "id": "microphone",
+                "enabled": false
+            },
+            {
+                "id": "kbLayout",
+                "enabled": false
+            },
+            {
+                "id": "network",
+                "enabled": true
+            },
+            {
+                "id": "bluetooth",
+                "enabled": true
+            },
+            {
+                "id": "battery",
+                "enabled": true
+            }
+        ],
+        "entries": [
+            {
+                "id": "logo",
+                "enabled": true
+            },
+            {
+                "id": "workspaces",
+                "enabled": true
+            },
+            {
+                "id": "spacer",
+                "enabled": true
+            },
+            {
+                "id": "activeWindow",
+                "enabled": true
+            },
+            {
+                "id": "spacer",
+                "enabled": true
+            },
+            {
+                "id": "tray",
+                "enabled": true
+            },
+            {
+                "id": "clock",
+                "enabled": true
+            },
+            {
+                "id": "statusIcons",
+                "enabled": true
+            },
+            {
+                "id": "power",
+                "enabled": true
+            }
+        ],
+        "excludedScreens": []
+    },
+    "border": {
+        "thickness": 10,
+        "rounding": 25,
+        "smoothing": 20
+    },
+    "dashboard": {
+        "enabled": true,
+        "showOnHover": true,
+        "showDashboard": true,
+        "showMedia": true,
+        "showPerformance": true,
+        "showWeather": true,
+        "mediaUpdateInterval": 500,
+        "resourceUpdateInterval": 1000,
+        "dragThreshold": 50,
+        "performance": {
+            "showBattery": true,
+            "showGpu": true,
+            "showCpu": true,
+            "showMemory": true,
+            "showStorage": true,
+            "showNetwork": true
+        }
+    },
+    "launcher": {
+        "enabled": true,
+        "showOnHover": false,
+        "maxShown": 7,
+        "maxWallpapers": 9,
+        "specialPrefix": "@",
+        "actionPrefix": ">",
+        "enableDangerousActions": false,
+        "dragThreshold": 50,
+        "vimKeybinds": false,
+        "favouriteApps": [],
+        "hiddenApps": [],
+        "useFuzzy": {
+            "apps": false,
+            "actions": false,
+            "schemes": false,
+            "variants": false,
+            "wallpapers": false
+        },
+        "actions": [
+            {
+                "name": "Calculator",
+                "icon": "calculate",
+                "description": "Do simple math equations (powered by Qalc)",
+                "command": ["autocomplete", "calc"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Scheme",
+                "icon": "palette",
+                "description": "Change the current colour scheme",
+                "command": ["autocomplete", "scheme"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Wallpaper",
+                "icon": "image",
+                "description": "Change the current wallpaper",
+                "command": ["autocomplete", "wallpaper"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Variant",
+                "icon": "colors",
+                "description": "Change the current scheme variant",
+                "command": ["autocomplete", "variant"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Random",
+                "icon": "casino",
+                "description": "Switch to a random wallpaper",
+                "command": ["caelestia", "wallpaper", "-r"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Light",
+                "icon": "light_mode",
+                "description": "Change the scheme to light mode",
+                "command": ["setMode", "light"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Dark",
+                "icon": "dark_mode",
+                "description": "Change the scheme to dark mode",
+                "command": ["setMode", "dark"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Shutdown",
+                "icon": "power_settings_new",
+                "description": "Shutdown the system",
+                "command": ["poweroff"],
+                "enabled": true,
+                "dangerous": true
+            },
+            {
+                "name": "Reboot",
+                "icon": "cached",
+                "description": "Reboot the system",
+                "command": ["reboot"],
+                "enabled": true,
+                "dangerous": true
+            },
+            {
+                "name": "Logout",
+                "icon": "exit_to_app",
+                "description": "Log out of the current session",
+                "command": ["logout"],
+                "enabled": true,
+                "dangerous": true
+            },
+            {
+                "name": "Lock",
+                "icon": "lock",
+                "description": "Lock the current session",
+                "command": ["loginctl", "lock-session"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Sleep",
+                "icon": "bedtime",
+                "description": "Suspend then hibernate",
+                "command": ["suspendThenHibernate"],
+                "enabled": true,
+                "dangerous": false
+            },
+            {
+                "name": "Settings",
+                "icon": "settings",
+                "description": "Configure the shell",
+                "command": ["caelestia", "shell", "nexus", "open"],
+                "enabled": true,
+                "dangerous": false
+            }
+        ]
+    },
+    "lock": {
+        "enabled": true,
+        "useWallpaper": false,
+        "recolourLogo": true,
+        "enableFprint": true,
+        "maxFprintTries": 3,
+        "enableHowdy": true,
+        "maxHowdyTries": 3,
+        "triggerHowdyOnWake": true,
+        "hideNotifs": false
+    },
+    "nexus": {
+        "wallpapersPerRow": 4,
+        "networkRescanInterval": 15000
+    },
+    "notifs": {
+        "expire": true,
+        "fullscreen": "on",
+        "defaultExpireTimeout": 5000,
+        "fullscreenExpireTimeout": 2000,
+        "clearThreshold": 0.3,
+        "expandThreshold": 20,
+        "actionOnClick": false,
+        "groupPreviewNum": 3,
+        "openExpanded": false
+    },
+    "osd": {
+        "enabled": true,
+        "hideDelay": 2000,
+        "enableBrightness": true,
+        "enableMicrophone": false
+    },
+    "services": {
+        "weatherLocation": "",
+        "useFahrenheit": false,
+        "useFahrenheitPerformance": false,
+        "useTwelveHourClock": false,
+        "gpuType": "",
+        "visualiserBars": 60,
+        "audioIncrement": 0.1,
+        "brightnessIncrement": 0.1,
+        "maxVolume": 1.0,
+        "smartScheme": true,
+        "defaultPlayer": "Spotify",
+        "playerAliases": [{ "from": "com.github.th_ch.youtube_music", "to": "YT Music" }],
+        "lyricsBackend": "Auto"
+    },
+    "session": {
+        "enabled": true,
+        "dragThreshold": 30,
+        "vimKeybinds": false,
+        "icons": {
+            "logout": "logout",
+            "shutdown": "power_settings_new",
+            "hibernate": "downloading",
+            "reboot": "cached"
+        },
+        "commands": {
+            "logout": ["logout"],
+            "shutdown": ["poweroff"],
+            "hibernate": ["hibernate"],
+            "reboot": ["reboot"]
+        }
+    },
+    "sidebar": {
+        "enabled": true,
+        "showOnHover": false,
+        "minHoverThreshold": 200,
+        "dragThreshold": 80
+    },
+    "utilities": {
+        "enabled": true,
+        "maxToasts": 4,
+        "toasts": {
+            "fullscreen": "off",
+            "configLoaded": true,
+            "chargingChanged": true,
+            "gameModeChanged": true,
+            "dndChanged": true,
+            "audioOutputChanged": true,
+            "audioInputChanged": true,
+            "capsLockChanged": true,
+            "numLockChanged": true,
+            "kbLayoutChanged": true,
+            "kbLimit": true,
+            "vpnChanged": true,
+            "nowPlaying": false
+        },
+        "vpn": {
+            "enabled": false,
+            "provider": [
+                {
+                    "name": "wireguard",
+                    "interface": "your-connection-name",
+                    "displayName": "Wireguard (Your VPN)",
+                    "enabled": false
+                }
+            ]
+        },
+        "quickToggles": [
+            {
+                "id": "wifi",
+                "enabled": true
+            },
+            {
+                "id": "bluetooth",
+                "enabled": true
+            },
+            {
+                "id": "mic",
+                "enabled": true
+            },
+            {
+                "id": "settings",
+                "enabled": true
+            },
+            {
+                "id": "gameMode",
+                "enabled": true
+            },
+            {
+                "id": "dnd",
+                "enabled": true
+            },
+            {
+                "id": "vpn",
+                "enabled": false
+            }
+        ]
+    },
+    "paths": {
+        "wallpaperDir": "~/Pictures/Wallpapers",
+        "lyricsDir": "~/Music/lyrics/",
+        "sessionGif": "root:/assets/kurukuru.gif",
+        "mediaGif": "root:/assets/bongocat.gif",
+        "noNotifsPic": "root:/assets/dino.png",
+        "lockNoNotifsPic": "root:/assets/dino.png"
+    }
+}
+```
+
+</details>
+
+### Advanced configuration
+
+> [!CAUTION]
+> Do NOT change any of these options unless you know what you are doing. These options control the
+> tokens used internally within the shell, and can cause visual issues if modified incorrectly.
+> The available options may change or be removed without notice across versions.
+
+A separate `~/.config/caelestia/shell-tokens.json` file allows editing the internal tokens without
+touching the source code of the shell. These tokens affect the dimensions and appearance of visual elements,
+including individual rounding, spacing, padding, font size, animation durations and curves, and the sizes of
+certain components. The appearance scale values in `shell.json` are multiplied against these base
+token values to produce the final computed values.
+
+Per-monitor token overrides are also available at
+`~/.config/caelestia/monitors/<monitor_name>/shell-tokens.json`.
+
+### Home Manager Module
+
+For NixOS users, a Home Manager module is also available.
+
+<details><summary><code>home.nix</code></summary>
+
+```nix
+programs.caelestia = {
+  enable = true;
+  systemd = {
+    enable = false; # if you prefer starting from your compositor
+    target = "graphical-session.target";
+    environment = [];
+  };
+  settings = {
+    bar.statusIcons = [
+      { id = "lockStatus"; enabled = true; }
+      { id = "network"; enabled = true; }
+      { id = "bluetooth"; enabled = true; }
+      { id = "battery"; enabled = false; }
+    ];
+    paths.wallpaperDir = "~/Images";
+  };
+  cli = {
+    enable = true; # Also add caelestia-cli to path
+    settings = {
+      theme.enableGtk = false;
+    };
+  };
+};
+```
+
+The module automatically adds the shell to the path with **full functionality**. The CLI is not required; however, you can enable and configure it.
+
+</details>
+
+## FAQ
+
+### Need help or support?
+
+You can join the Caelestia Discord server for assistance and discussion [here][discord].
+
+### I want to make my own changes to the Hyprland config!
+
+Check out the configuring section on the [dots repo](https://github.com/caelestia-dots/caelestia#configuring).
+
+### I want to make my own changes to other stuff!
+
+See the [manual installation](#manual-installation) section for the corresponding repo.
+
+### I want to disable ___ feature!
+
+Please read the [configuring](#configuring) section.
+If there is no corresponding option, make a [feature request](https://github.com/caelestia-dots/shell/issues/new?template=feature.yml).
+
+### How do I make my colour scheme change to match my wallpaper?
+
+Set a wallpaper via `>wallpaper` in the launcher or `caelestia wallpaper`, and set the scheme to the dynamic scheme via 
+`>scheme` in the launcher or `caelestia scheme set`, e.g.:
+
+```sh
+caelestia wallpaper -f <path_to_wallpaper>
+caelestia scheme set -n dynamic
+```
+
+### My wallpapers aren't showing up in the launcher!
+
+The launcher pulls wallpapers from `~/Pictures/Wallpapers` by default. You can change this in the config. Additionally,
+the launcher only shows an odd number of wallpapers at one time. If you only have 2 wallpapers, consider getting more
+(or just putting one).
+
+## Credits
+
+Thanks to the Hyprland Discord community (especially the homies in #rice-discussion) for all the help and suggestions
+for improving these dots!
+
+A special thanks to [@outfoxxed](https://github.com/outfoxxed) for making Quickshell and the effort put into fixing issues
+and implementing various feature requests.
+
+Another special thanks to [@end_4](https://github.com/end-4) for his [config](https://github.com/end-4/dots-hyprland)
+which helped me a lot with learning how to use Quickshell.
+
+Finally, another thank you to all the configs I took inspiration from (only one for now):
+
+-   [Axenide/Ax-Shell](https://github.com/Axenide/Ax-Shell)
+
+## Stonks 📈
+
+<a href="https://www.star-history.com/#caelestia-dots/shell&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=caelestia-dots/shell&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=caelestia-dots/shell&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=caelestia-dots/shell&type=Date" />
+ </picture>
+</a>
+
+[dots-repo]: https://github.com/caelestia-dots/caelestia
+[discord]: https://caelestiashell.com/discord
